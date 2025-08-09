@@ -1,0 +1,77 @@
+.exam-card {
+  background: #fff;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease;
+  max-width: 250px;
+  margin: 1rem auto;
+
+  .icon {
+    color: #6c63ff;
+    margin-bottom: 1rem;
+  }
+
+  .info {
+    h4 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      color: #333;
+    }
+    p {
+      font-size: 0.9rem;
+      color: #666;
+    }
+  }
+
+  .progress-container {
+    margin: 1rem 0;
+
+    .progress-bar {
+      background-color: #eee;
+      height: 6px;
+      border-radius: 5px;
+      overflow: hidden;
+      margin-bottom: 0.25rem;
+
+      .fill {
+        height: 100%;
+        background-color: #6c63ff;
+        transition: width 0.3s ease-in-out;
+      }
+    }
+
+    .progress-text {
+      font-size: 0.75rem;
+      color: #888;
+    }
+  }
+
+  .score {
+    font-weight: bold;
+    color: #4caf50;
+    font-size: 1rem;
+    margin: 0.75rem 0;
+  }
+
+  button {
+    background-color: #6c63ff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 0.5rem 1.2rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+
+    &:disabled {
+      background-color: #aaa;
+      cursor: default;
+    }
+
+    &:hover:not(:disabled) {
+      background-color: #574fd6;
+    }
+  }
+}

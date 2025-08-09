@@ -1,0 +1,16 @@
+<div class="completion-card  row">
+        <div class="document-icon col-12">
+            <div class="badge-overlay">✓</div>
+        </div>
+        
+        <p class="card-title fs-5 col-12">{{exam.title}}</p>
+        <div class="col-12 row">
+        <p class="card-body text-muted col-12 lag">{{exam.description}}</p>
+        <button class="take-test-btn col-12" [routerLink]="['/home','exam',exam.id]">Take Test</button>
+        </div>
+
+        <div class="card-footer col-12 row">
+            <p class="col-6 pt-2 text-secondary">{{exam.createdAt}}</p>
+            <p class="col-6">{{exam.userId}}</p>
+        </div>
+</div>

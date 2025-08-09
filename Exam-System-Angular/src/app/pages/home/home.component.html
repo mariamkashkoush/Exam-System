@@ -1,0 +1,25 @@
+<div class="row">
+    <app-side-bar class="col-3"  [userId]="userId">
+         </app-side-bar>
+    <div class="col-9 row" >
+        <app-nav-bar class="col-12"   [username]="userName"></app-nav-bar>
+        <main class="main-content col-12" id="mainContent">
+
+            <div class="content-area">
+                <!-- Dashboard Section -->
+                <div  class="content-section">
+                    <div class="exam-list-container row " style="height:600px;">
+                      
+                        
+                        <router-outlet></router-outlet>
+                        
+                        
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+
+</div>

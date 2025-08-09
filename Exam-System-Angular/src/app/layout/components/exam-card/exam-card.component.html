@@ -1,0 +1,32 @@
+<div class="exam-card">
+  <!-- Icon -->
+  <div class="icon">
+    <i class="fa fa-file-alt fa-2x"></i>
+  </div>
+
+
+  <div class="info">
+    <h4>{{ exam.title }}</h4>
+    <p>{{ exam.description }}</p>
+  </div>
+
+  <!--if no result card -->
+  <div class="progress-container" *ngIf="!isResultCard">
+    <div class="progress-bar">
+      <div class="fill" [style.width.%]="completed ? 100 : 0"></div>
+    </div>
+    <span class="progress-text">{{ completed ? 'Completed' : 'Not Started' }}</span>
+  </div>
+
+  <!-- scoreplace -->
+  <div class="score" *ngIf="isResultCard">
+    Score: {{ score ?? 0 }}%
+  </div>
+
+  <button 
+    *ngIf="!isResultCard" 
+    [disabled]="completed" 
+    (click)="onCardAction()">
+    {{ completed ? 'Done' : 'Take Exam' }}
+  </button>
+</div>

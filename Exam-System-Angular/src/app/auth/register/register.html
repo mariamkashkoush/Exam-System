@@ -1,0 +1,180 @@
+<div class="center-wrapper">
+    <div class="container">
+        <div class="left-side">
+            <div class="logo">
+                <div class="logo-icon">Q</div>
+                <div class="logo-text">QLTS<span style="color: #7c3aed;">Geek</span></div>
+            </div>
+
+            <div class="form-header">
+                <h2>Create your account</h2>
+                <p>Join our community and start your journey</p>
+            </div>
+
+            <!-- <div class="social-login">
+                <button class="social-btn" onclick="socialLogin('facebook')">📘</button>
+                <button class="social-btn" onclick="socialLogin('google')">🔍</button>
+                <button class="social-btn" onclick="socialLogin('linkedin')">💼</button>
+            </div> -->
+
+            <!-- <div class="divider">
+                <span>or register with</span>
+            </div> -->
+
+            <form [formGroup]="registerForm" id="registerForm" (ngSubmit)="onSubmit()">
+                <div id="successMessage" class="success-message" style="display: none;"></div>
+                <div id="errorMessage" class="error-message" style="display: none; margin-bottom: 20px;"></div>
+
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" formControlName="username" required>
+                    <div class="error-message" id="usernameError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Your Email</label>
+                    <input type="email" id="email" name="email" formControlName="email" required>
+                    <div class="error-message" id="emailError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" formControlName="password" required>
+                    <div class="error-message" id="passwordError"></div>
+                </div>
+
+                <button type="submit" class="register-btn" id="submitBtn">Register</button>
+            </form>
+
+            <div class="login-link">
+                Already have an account? <a href="/auth/login">Sign in</a>
+            </div>
+        </div>
+
+        <div class="right-side">
+            <div class="floating-shapes">
+                <div class="shape"></div>
+                <div class="shape"></div>
+                <div class="shape"></div>
+            </div>
+            <div class="illustration">
+                <div class="illustration-content">
+                    <div class="illustration-icon">🎓</div>
+                    <div class="illustration-text">Welcome to QLTS Geek</div>
+                    <div class="illustration-subtext">Your journey to success starts here</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- <script>
+        // Form validation and submission
+        const form = document.getElementById('registerForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const errorMessage = document.getElementById('errorMessage');
+        const successMessage = document.getElementById('successMessage');
+
+        // Input validation
+        function validateInput(input, errorElement) {
+            const value = input.value.trim();
+            let isValid = true;
+            let message = '';
+
+            if (input.name === 'username' && !value) {
+                isValid = false;
+                message = 'Username is required';
+            } else if (input.name === 'email') {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!value) {
+                    isValid = false;
+                    message = 'Email is required';
+                } else if (!emailRegex.test(value)) {
+                    isValid = false;
+                    message = 'Please enter a valid email address';
+                }
+            } else if (input.name === 'password') {
+                if (!value) {
+                    isValid = false;
+                    message = 'Password is required';
+                } else if (value.length < 6) {
+                    isValid = false;
+                    message = 'Password must be at least 6 characters long';
+                }
+            }
+
+            if (isValid) {
+                input.classList.remove('error');
+                errorElement.textContent = '';
+            } else {
+                input.classList.add('error');
+                errorElement.textContent = message;
+            }
+
+            return isValid;
+        }
+
+        // Add real-time validation
+        ['username', 'email', 'password'].forEach(fieldName => {
+            const input = document.getElementById(fieldName);
+            const errorElement = document.getElementById(fieldName + 'Error');
+            
+            input.addEventListener('blur', () => validateInput(input, errorElement));
+            input.addEventListener('input', () => {
+                if (input.classList.contains('error')) {
+                    validateInput(input, errorElement);
+                }
+            });
+        });
+
+        // Form submission
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // Validate all fields
+            const username = document.getElementById('username');
+            const email = document.getElementById('email');
+            const password = document.getElementById('password');
+            
+            const usernameValid = validateInput(username, document.getElementById('usernameError'));
+            const emailValid = validateInput(email, document.getElementById('emailError'));
+            const passwordValid = validateInput(password, document.getElementById('passwordError'));
+
+            if (!usernameValid || !emailValid || !passwordValid) {
+                return;
+            }
+
+            // Simulate form submission
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Creating Account...';
+            errorMessage.style.display = 'none';
+            successMessage.style.display = 'none';
+
+            try {
+                // Simulate API call
+                await new Promise(resolve => setTimeout(resolve, 2000));
+                
+                // Simulate success
+                successMessage.textContent = 'Registration successful! Redirecting to login...';
+                successMessage.style.display = 'block';
+                
+                // Simulate redirect
+                setTimeout(() => {
+                    window.location.href = '/auth/login';
+                }, 2000);
+                
+            } catch (error) {
+                errorMessage.textContent = 'Registration failed. Please try again.';
+                errorMessage.style.display = 'block';
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Register';
+            }
+        });
+
+        // Social login handlers
+        function socialLogin(provider) {
+            console.log(`Logging in with ${provider}`);
+            // Implement social login logic here
+        }
+    </script> -->
+

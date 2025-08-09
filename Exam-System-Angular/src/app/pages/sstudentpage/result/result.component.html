@@ -1,0 +1,35 @@
+<div class="exam-container" *ngIf="resultData">
+  <h2 class="exam-title text-center">{{ resultData.examTitle }}</h2>
+
+  <div class="score-box text-center mb-4">
+    <h4>Score: {{ resultData.score }} / {{ resultData.questions.length }}</h4>
+  </div>
+
+  <div *ngFor="let q of resultData.questions" class="question-section">
+    <h5>{{ q.questionText }}</h5>
+    <ul class="list-group">
+      <li
+        *ngFor="let c of q.choices"
+        class="list-group-item"
+        [ngClass]="{
+          'list-group-item-success': c.isCorrect,
+          'list-group-item-danger':
+            !c.isCorrect && c.id === q.selectedChoiceId,
+          'fw-bold': c.id === q.selectedChoiceId
+        }"
+      >
+        {{ c.choiseText }}
+        <span *ngIf="c.isCorrect" class="text-success ms-2">✔️</span>
+        <span *ngIf="c.id === q.selectedChoiceId && !c.isCorrect" class="text-danger ms-2">❌</span>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<!-- <ng-template #noResults>
+  <div class="alert alert-warning text-center mt-5">
+    <h4>📭 No exam results available.</h4>
+    <p>You haven’t taken any exams yet.</p>
+  </div>
+</ng-template> -->
+

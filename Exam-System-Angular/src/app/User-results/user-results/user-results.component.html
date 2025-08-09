@@ -1,0 +1,80 @@
+<div *ngIf="resultsWithExamTitle$ | async as results">
+  <ng-container *ngIf="results.length > 0; else noResults">
+
+<div class="row">
+ @for(result of results; track result.id)
+{
+
+    
+<div class=" col-3">
+    <div class="card exam-card">
+        <div class="card-header">
+            <h5 class="exam-name">{{result.examName}}</h5>
+        </div>
+        <div class="card-body">
+            <div class="score-section">
+                <div>
+                    <div class="score-label">Your Score</div>
+                    <div class="score-percentage">Out of 10</div>
+                </div>
+                <div class="text-end">
+                    <div class="score-badge">
+                        <span class="score-value">{{result.score}}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>    
+}
+ </div>
+  </ng-container>
+</div>
+
+
+<ng-template #noResults>
+    <div class="center-wrapper">
+<div class="no-results-container">
+        <div class="icon-container">
+            <span class="main-icon">📭</span>
+        </div>
+        
+        <h2>No exam results available</h2>
+        <p class="subtitle">You haven't taken any exams yet. Start your learning journey today!</p>
+        
+        <div class="cta-section">
+            <a [routerLink]="['/home','exam']" class="cta-button">
+                Take Your First Exam
+            </a>
+            
+            <div class="secondary-actions">
+                <a href="#" class="secondary-link">
+                    <span>📚</span>
+                    Browse Exams
+                </a>
+                <a href="#" class="secondary-link">
+                    <span>📈</span>
+                    View Progress
+                </a>
+            </div>
+        </div>
+        
+        <!-- <div class="features">
+            <div class="feature">
+                <span class="feature-icon">⚡</span>
+                <div class="feature-text">Quick Setup</div>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">🎯</span>
+                <div class="feature-text">Instant Results</div>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">📊</span>
+                <div class="feature-text">Progress Tracking</div>
+            </div>
+        </div> -->
+    </div>
+    </div>
+    </ng-template>
+
+

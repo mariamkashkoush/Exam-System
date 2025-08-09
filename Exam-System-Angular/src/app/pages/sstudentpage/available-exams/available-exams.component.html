@@ -1,0 +1,8 @@
+<div class="exam-grid">
+  <app-exam-card
+    *ngFor="let exam of exams"
+    [exam]="exam"
+    [completed]="isCompleted(exam.id)"
+    (action)="takeExam(exam.id)">
+  </app-exam-card>
+</div>

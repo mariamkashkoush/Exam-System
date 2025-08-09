@@ -1,0 +1,13 @@
+<p>test works!</p>
+<div *ngIf="exams$|async as exams;else loading">
+    <ul>
+        <li *ngFor="let exam of exams">
+            {{exam.title}}
+            <button (click)="deleteExam(exam.id)">Delete</button>
+        </li>
+    </ul>
+</div>
+
+<ng-template #loading>
+    <p>loading.....</p>
+</ng-template>

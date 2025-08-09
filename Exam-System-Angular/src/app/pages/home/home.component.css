@@ -1,0 +1,56 @@
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f8f9fa;
+            overflow-x: hidden;
+        }
+       
+       
+
+       
+        .content-area {
+            padding: 30px;
+        }
+
+        .breadcrumb {
+            background: none;
+            padding: 0 0 10px 0;
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .breadcrumb-item a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .breadcrumb-item.active {
+            color: #666;
+        }
+
+        /* Exam List Component Styles */
+        .exam-list-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            overflow-y: scroll;
+        }
+
+
+   
+
+      
+     
+
+       
+
+        
+
+
+       

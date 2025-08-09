@@ -1,0 +1,46 @@
+<form [formGroup]="quizForm" (ngSubmit)="submitAnswers()">
+  <div *ngFor="let question of questions; let i = index" class="question-container card p-3 mb-3">
+    <div class="question-header">
+      <h3 class="question-title">Question {{ i + 1 }}</h3>
+    </div>
+    <div class="question-content">
+      <p class="question-text fw-bold">{{ question.questionText }}</p>
+
+      <div class="options-container">
+        <div 
+          *ngFor="let option of question.choises"
+          class="option-item my-1"
+          [class.selected]="quizForm.controls[question.id].value === option.id"
+        >
+        
+          <div class="option-content">
+            <input
+            class="form-check-input"
+            type="radio"
+            [formControlName]="question.id.toString()"
+            [value]="option.id"
+            [id]="'q' + question.id + 'o' + option.id"
+            />
+            <label class="option-text mx-3" [for]="'q' + question.id + 'o' + option.id">
+              {{ option.choiseText }}
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="quizForm.controls[question.id].invalid && quizForm.controls[question.id].touched" class="text-danger">
+        ⚠️ You must select an answer.
+      </div>
+    </div>
+  </div>
+
+  <div class="submit-section mt-4">
+    <button class="btn btn-primary" type="submit" [disabled]="quizForm.invalid">
+      Submit
+    </button>
+  </div>
+</form>
+
+<div *ngIf="score !== null" class="result mt-3">
+  <h4>Your Score: {{ score }} / {{ questions.length }}</h4>
+</div>

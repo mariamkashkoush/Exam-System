@@ -1,0 +1,21 @@
+
+            <div class="topbar">
+                <div class="topbar-left">
+                    <button class="menu-toggle" onclick="toggleSidebar()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 class="page-title" id="pageTitle">Examination System</h1>
+                </div>
+                <div class="topbar-right">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search courses, exams...">
+                    </div>
+                    <div class="user-profile">
+                        <div class="user-avatar">JD</div>
+                        <span>{{username}}</span>
+                        <i class="fas fa-chevron-down"></i>
+                        <button (click)="logout()" class="btn btn-danger btn-md border border-1 border-rounded"><img width="32" height="32" src="https://img.icons8.com/windows/32/shutdown.png" alt="shutdown"/></button>
+                    </div>
+                </div>
+            </div>
